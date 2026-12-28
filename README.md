@@ -1,7 +1,9 @@
 # CTR / CVR Ranking
 
-[![tests](https://github.com/samuelkim-ads/CTR-CVR-Ranking/actions/workflows/tests.yml/badge.svg)](https://github.com/samuelkim-ads/CTR-CVR-Ranking/actions/workflows/tests.yml)
+[![tests](https://github.com/samuel-y-kim/CTR-CVR-Ranking/actions/workflows/tests.yml/badge.svg)](https://github.com/samuel-y-kim/CTR-CVR-Ranking/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Built by Samuel Y. Kim. See all projects at **[samuel-y-kim.github.io](https://samuel-y-kim.github.io)**.
 
 CTR / CVR prediction, calibration and value-based bidding on Criteo's public
 [Attribution dataset](https://huggingface.co/datasets/criteo/criteo-attribution-dataset),
@@ -20,8 +22,8 @@ On 2M impressions with a held-out, later-in-time test window:
   which is why calibration is treated as its own stage.
 - **Calibrating pCTR and pCVR separately made pCTR x pCVR less calibrated** (0.989 -> 0.962):
   their errors had been cancelling. Calibrate the quantity you bid on.
-- **Value-based bidding (`cpo x pCTR x pCVR`) buys 43% more conversion value than CTR-only
-  bidding at the same budget** in a second-price replay; CTR-only bids halve conversions.
+- **Value-based bidding (`cpo x pCTR x pCVR`) buys 40% more conversion value than CTR-only
+  bidding at the same budget** (43% more than random) in a second-price replay; CTR-only bids halve conversions.
 - **Shaping the daily spend plan by time-of-day traffic adds 16% conversion value** to an
   adaptive budget pacer (431 to 500) and matches a hindsight-tuned bid multiplier at every budget tried.
 - **Delayed conversions halve the naive CVR** (only 50.5% visible at training time); rescaling by
@@ -243,8 +245,8 @@ ROI-target auto-bidding (target ROI 13.8 = 1.5x the ROI of buying every impressi
 
 Findings:
 
-- **Value-based bids buy 43% more conversion value than random or CTR-only bids at the same
-  budget** (ROI 22.4 vs 15.7-16.0).
+- **Value-based bids buy 40% more conversion value than CTR-only bids, and 43% more than random
+  bids, at the same budget** (ROI 22.4 vs 15.7-16.0).
 - **CTR-only bidding optimizes the wrong objective**: it buys clicks on high-CPO campaigns and
   ends up with half the conversions of random bidding at the same spend.
 - Under an ROI constraint, value-based bidding can spend **46% more than CTR-only** (and 70%
@@ -684,7 +686,7 @@ InferenceService ended on the new image. The whole run took 275 s.
 
 **Daily schedule** (`.github/workflows/daily.yml`, 09:17 UTC every day): GitHub runners are
 ephemeral, so the state carried between days is the serving image. Each run pulls
-`ghcr.io/samuelkim-ads/adsrank-serving:stable` (yesterday's promoted model) and deploys
+`ghcr.io/samuel-y-kim/adsrank-serving:stable` (yesterday's promoted model) and deploys
 it as stable on a fresh kind + KServe cluster, runs the DAG, and pushes a newly promoted image
 back as `:stable` plus a dated tag; a rollback or "no retrain" leaves `:stable` unchanged. The
 run summary records the decision, every canary step and the outcome. First run (2026-11-21,
