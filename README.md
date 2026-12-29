@@ -22,8 +22,8 @@ On 2M impressions with a held-out, later-in-time test window:
   which is why calibration is treated as its own stage.
 - **Calibrating pCTR and pCVR separately made pCTR x pCVR less calibrated** (0.989 -> 0.962):
   their errors had been cancelling. Calibrate the quantity you bid on.
-- **Value-based bidding (`cpo x pCTR x pCVR`) buys 40% more conversion value than CTR-only
-  bidding at the same budget** (43% more than random) in a second-price replay; CTR-only bids halve conversions.
+- **Value-based bidding (`cpo x pCTR x pCVR`) buys 43% more conversion value than random
+  bidding at the same budget** (40% more than CTR-only) in a second-price replay; CTR-only bids halve conversions.
 - **Shaping the daily spend plan by time-of-day traffic adds 16% conversion value** to an
   adaptive budget pacer (431 to 500) and matches a hindsight-tuned bid multiplier at every budget tried.
 - **Delayed conversions halve the naive CVR** (only 50.5% visible at training time); rescaling by
@@ -245,7 +245,7 @@ ROI-target auto-bidding (target ROI 13.8 = 1.5x the ROI of buying every impressi
 
 Findings:
 
-- **Value-based bids buy 40% more conversion value than CTR-only bids, and 43% more than random
+- **Value-based bids buy 43% more conversion value than random bids, and 40% more than CTR-only
   bids, at the same budget** (ROI 22.4 vs 15.7-16.0).
 - **CTR-only bidding optimizes the wrong objective**: it buys clicks on high-CPO campaigns and
   ends up with half the conversions of random bidding at the same spend.
